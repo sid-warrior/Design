@@ -1,0 +1,361 @@
+:root {
+        --bg-color: #faf9fb;
+        --text-primary: #211f26;
+        --text-secondary: #65636d;
+        --card-bg-hover: #eae7ec;
+        --gradient-start: rgba(132, 79, 254, 0.3);
+        --gradient-end: rgba(250, 249, 251, 0);
+      }
+
+      html.dark-mode {
+        --bg-color: #121212;
+        --text-primary: #faf9fb;
+        --text-secondary: #a0a0a0;
+        --card-bg-hover: #3d3d3d39;
+        --gradient-start: rgba(88, 81, 224, 0.4);
+        --gradient-end: rgba(18, 18, 18, 0);
+      }
+      /* ------------------------------------- */
+
+      * {
+        text-rendering: geometricPrecision;
+        -webkit-font-smoothing: antialiased;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box; /* Added for easier layout */
+      }
+
+      /* --- 2. Gradient Blur Circle --- */
+      .gradient-blur {
+        position: fixed;
+        bottom: -200px;
+        left: 50%;
+        width: 4330px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          var(--gradient-start) 0%,
+          var(--gradient-end) 70%
+        );
+        border-radius: 50%;
+        filter: blur(50px);
+        z-index: -1;
+        transition: background 0.5s ease;
+        /* Minimal motion animation */
+        animation: slowPulse 8s infinite ease-in-out;
+        will-change: transform, opacity; /* Performance hint */
+      }
+
+      @keyframes slowPulse {
+        0% {
+          transform: translateX(-50%) scale(1);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateX(-50%) scale(1.1);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateX(-50%) scale(1);
+          opacity: 0.6;
+        }
+      }
+      /* ---------------------------------- */
+
+      body {
+        background-color: var(--bg-color);
+        font-family: "Jost", sans-serif;
+        color: var(--text-primary); /* Use variable */
+        max-width: 512px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding: 0 20px;
+        transition: background-color 0.3s ease, color 0.3s ease; /* Smooth theme transition */
+      }
+
+      .hover-underline-button {
+            /* These styles make the button look like a text link */
+            background: none;
+            border: none;
+            padding: 0;
+            font: jost;
+            color: #7b7979; /* (bg-neutral-800 from your code) */
+            cursor: pointer;
+
+            /* (Equivalent to: relative) 
+               This is needed for the ::after pseudo-element */
+            position: relative;
+        }
+
+        /* This is the ::after pseudo-element (the underline) */
+        .hover-underline-button::after {
+            /* A pseudo-element must have 'content' to show up */
+            content: '';
+
+            /* (Equivalent to: after:absolute after:bottom-0 after:left-0) */
+            position: absolute;
+            bottom: 0;
+            left: 0;
+
+            /* (Equivalent to: after:h-[2px] after:w-full) */
+            height: 2px;
+            width: 100%;
+
+            /* (Equivalent to: after:bg-neutral-800) */
+            background-color: #919191;
+
+            /* (Equivalent to: after:scale-x-0) 
+               Initial state: The line is scaled to 0% width */
+            transform: scaleX(0);
+
+            /* (Equivalent to: after:origin-bottom-right) 
+               Initial state: The transform origin is the bottom right corner */
+            transform-origin: bottom right;
+
+            /* (Equivalent to: after:transition-transform after:duration-300 ...) 
+               The animation properties */
+            transition-property: transform;
+            transition-duration: 300ms;
+            transition-timing-function: cubic-bezier(0.65, 0.05, 0.36, 1);
+        }
+
+        /* This is the hover state */
+        .hover-underline-button:hover::after {
+            /* (Equivalent to: hover:after:scale-x-100) 
+               Hover state: The line scales to 100% width */
+            transform: scaleX(1);
+            
+            /* (Equivalent to: hover:after:origin-bottom-left) 
+               Hover state: The transform origin changes to the bottom left */
+            transform-origin: bottom left;
+        }
+        /* --- Skills Section --- */
+
+.skills-section {
+  /* Adds spacing above and below the section */
+  margin-top: 2rem; 
+  margin-bottom: 3rem;
+}
+
+/* This styles the "Skills" heading.
+  You can adjust font-size or weight to match your "Projects" h2 
+*/
+.skills-section h2 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap; /* Allows pills to wrap to the next line */
+  gap: 0.5rem; /* 8px space between pills */
+}
+
+.skill-pill {
+  padding: 0.375rem 0.875rem; /* 6px top/bottom, 14px left/right */
+  border-radius: 9999px; /* Makes it a pill shape */
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  
+  /* Light Mode (default) */
+  background-color: #faf9fb;
+  color: #000000;
+
+  /* Smooth transition for dark mode */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode styles */
+.dark-mode .skill-pill {
+  background-color: #000000;
+  color: #f0f0f0;
+}
+
+      h1,
+      h2 {
+        color: var(--text-primary);
+        transition: color 0.3s ease;
+      }
+
+      p {
+        color: var(--text-secondary);
+        font-size: 16px;
+        transition: color 0.3s ease;
+      }
+
+      h2 {
+        font-size: 15px;
+      }
+
+      header {
+        padding-top: 80px;
+      }
+
+      header > h1 {
+        margin-top: 24px;
+        display: block;
+        font-size: 20px;
+        font-weight: 400;
+      }
+
+      header > p {
+        margin-top: 8px;
+        font-weight: 400;
+      }
+
+      /* --- 3. Page Load Animation --- */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      h3{ font-size: 20px;
+        font-weight: 500;
+
+        opacity: 100%;
+       padding-bottom: 0px;
+      }
+
+      header,
+      .projects {
+        opacity: 0; /* Start hidden */
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+      /* Stagger animations */
+      header {
+        animation-delay: 0.1s;
+      }
+      .projects {
+        animation-delay: 0.2s;
+      }
+      /* ------------------------------ */
+
+      .sub-title {
+        margin-top: 8px;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      footer {
+        margin-top: 32px;
+        width: 100%;
+        display: flex;
+        padding-bottom: 10px;
+        font-weight: 400;
+        justify-content: center;
+      }
+
+      /* --- Dark Mode Toggle Button --- */
+      #theme-toggle {
+        font-size: 180px;
+        opacity: 20%;
+        cursor: pointer;
+        user-select: none; /* Prevents text selection */
+        transition: transform 0.2s ease;
+      }
+      #theme-toggle:hover {
+        transform: scale(1.1);
+      }
+      /* ------------------------------- */
+
+      .projects {
+        width: 100%;
+        margin: 0 auto;
+        flex: 1;
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .projects > h2 {
+        margin-top: 32px;
+        margin-bottom: 16px;
+      }
+
+      .projects > a {
+        margin-bottom: 16px;
+      }
+
+      .project,
+      .mail {
+        backdrop-filter: blur(4px);
+        background-color: var(--card-bg);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center; /* Center items vertically */
+        /* Updated transition */
+        transition: background-color 150ms ease-out, transform 150ms ease-out;
+        will-change: transform; /* Performance hint */
+      }
+
+      /* --- 4. Enhanced Hover Effect --- */
+      .project:hover {
+        color: var(--text-secondary);
+        transition: color 0.3s ease;
+      /* Added minimal scale */
+      }
+      /* -------------------------------- */
+
+      .project__header {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-primary);
+        transition: color 0.3s ease;
+      }
+
+      .project__content {
+        flex: 1;
+      }
+
+      .project__content > a {
+        color: #a0a0a0;
+      }
+
+      .project__content > p {
+        margin-top: 2px;
+        font-weight: 400;
+      }
+
+      /* --- 5. Video Styles --- */
+      .project__video {
+        margin-left: 2px;
+      }
+      .project__video video {
+        border-radius: 0px;
+        max-width: 1050px;
+        height: fit-content;
+        display: flex;
+      }
+      /* ------------------------- */
+
+      .socials {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .socials > a,
+      .socials > span {
+        margin-top: 8px;
+        font-weight: 400;
+        color: var(--text-secondary);
+        transition: color 0.3s ease;
+      }
+
+
+      .footer-small {
+        font-size: 12px;
+        width: 300px;
+      }

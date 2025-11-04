@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidhant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="shortcut icon" href="favicon02 (2).png" />
+  </head>
+  <body>
+    <header>
+      <img
+        src="profile.jpg"
+        alt="Sid"
+        width="100"
+        height="100"
+        style="border-radius: 50%"
+      />
+      <h1 class="title">Sidhant,21</h1>
+      <h3 class="sub-title">Frontend Dev and Design Eng</h3>
+      <br />
+      <p>
+        Web developer with a really good eye for aesthetics and UI/UX
+        <br />You'll find me building cool stuff on the web and shitposting on X
+      </p>
+    </header>
+    <section class="projects">
+      <h2>Skills</h2>
+      <div class="skills-container">
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">Next.js</span>
+        <span class="skill-pill">Html 5</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">Tailwind CSS</span>
+        <span class="skill-pill">UI/UX Design</span>
+        <span class="skill-pill">Motion Design</span>
+        <span class="skill-pill">Shitposting</span>
+      </div>
+    </section>
+    <section class="projects">
+      <h2>Craft</h2>
+
+      <a href="https://crypto-valora.netlify.app/">
+        <div class="socials">
+          <div class="hover-underline-button">
+            <span class="project__header">Valora Crypto Marketplace</span>
+            <p>Crypto Market Place for the tracking all the Crypto.</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="/">
+        <div class="socials">
+          <div class="hover-underline-button">
+            <span class="project__header">E Point</span>
+            <p>Expolore the all EV station in your city.</p>
+          </div>
+        </div>
+      </a>
+
+      <h2>Reach me at</h2>
+      <div class="mail">
+        <div class="project__content">
+          <p>Send me an email if you work or say Hi</p>
+          <a href="">Sidhant2425@gmail.com</a>
+        </div>
+      </div>
+      <h2>Connect with me on:</h2>
+      <div class="socials">
+        <a
+          role="link"
+          class="hover-underline-button"
+          href="https://x.com/Siddanttt"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Twitter
+        </a>
+        <a
+          role="link"
+          class="hover-underline-button"
+          href="https://www.julienthibeaut.xyz"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+        <a
+          role="link"
+          class="hover-underline-button"
+          href="https://github.com/sid-warrior?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Github
+        </a>
+        <a
+          role=""
+          class="hover-underline-button"
+          href="https://drive.google.com/file/d/1yrKwFQ9H5jon8XMF8va01QfERkRz_VQN/view"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Resume
+        </a>
+      </div>
+    </section>
+    <footer>
+      <a id="theme-toggle">🌞</a>
+    </footer>
+
+    <div class="gradient-blur"></div>
+    <script>
+      const toggle = document.getElementById("theme-toggle");
+      const html = document.documentElement; // Get the <html> element
+
+      // Function to set the theme
+      function setTheme(theme) {
+        if (theme === "dark") {
+          html.classList.add("dark-mode");
+          toggle.innerHTML = "Light";
+          localStorage.setItem("theme", "dark");
+        } else {
+          html.classList.remove("dark-mode");
+          toggle.innerHTML = "Dark";
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      // Check for saved preference in localStorage
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme) {
+        setTheme(savedTheme);
+      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        // Check for system preference
+        setTheme("dark");
+      } else {
+        setTheme("light");
+      }
+
+      // Add click listener to the toggle
+      toggle.addEventListener("click", () => {
+        if (html.classList.contains("dark-mode")) {
+          setTheme("light");
+        } else {
+          setTheme("dark");
+        }
+      });
+    </script>
+  </body>
+</html>
