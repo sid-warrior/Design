@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-R" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sidhant</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -9,11 +9,38 @@
       href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+
     <link rel="stylesheet" href="style.css" />
 
     <link rel="shortcut icon" href="favicon02 (2).png" />
-  </head>
+
+    <style>
+      .sub-title {
+        /* Ensures the cursor stays on the same line */
+        display: inline-block;
+        /* Set a min-height to prevent layout jump when text is empty */
+        min-height: 1.2em;
+      }
+      .sub-title::after {
+        content: '|';
+        margin-left: 2px;
+        opacity: 0;
+        /* Blinking animation */
+        animation: blink 0.7s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+    </style>
+    </head>
   <body>
+    <script src="./oneko.js"></script>
     <header>
       <img
         src="profile.jpg"
@@ -23,7 +50,7 @@
         style="border-radius: 50%"
       />
       <h1 class="title">Sidhant,21</h1>
-      <h3 class="sub-title">Frontend Dev and Design Eng</h3>
+      <h3 class="sub-title"></h3>
       <br />
       <p>
         Web developer with a really good eye for aesthetics and UI/UX
@@ -117,6 +144,7 @@
 
     <div class="gradient-blur"></div>
     <script>
+      // Your existing theme toggle script
       const toggle = document.getElementById("theme-toggle");
       const html = document.documentElement; // Get the <html> element
 
@@ -153,6 +181,68 @@
           setTheme("dark");
         }
       });
+
+      // --- ⬇️ REPLACED SCRIPT WITH NEW TYPING/DELETING LOOP ⬇️ ---
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const subtitle = document.querySelector(".sub-title");
+
+
+        if (subtitle) {
+          const phrases = ["Design Engineer.", "Frontend Dev.", "Tech nerd."];
+          let phraseIndex = 0;
+          let charIndex = 0;
+          let isDeleting = false;
+
+          // --- You can adjust these speeds ---
+          const typingSpeed = 100;      // Time between typing new characters
+          const deletingSpeed = 90;    // Time between deleting characters
+          const pauseAfterTyping = 900; // Pause after a word is typed (1.5s)
+          const pauseAfterDeleting = 400; // Pause after a word is deleted (0.5s)
+          // ---
+
+          // Clear the initial static text
+          subtitle.textContent = "";
+
+          function typeDeleteLoop() {
+            const currentPhrase = phrases[phraseIndex];
+            let delay = typingSpeed; // Default delay
+
+            if (isDeleting) {
+              // --- DELETING LOGIC ---
+              subtitle.textContent = currentPhrase.substring(0, charIndex - 1);
+              charIndex--;
+              delay = deletingSpeed;
+
+              if (charIndex === 0) {
+                // Finished deleting
+                isDeleting = false;
+                // Move to the next phrase, looping back to 0
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                delay = pauseAfterDeleting;
+              }
+            } else {
+              // --- TYPING LOGIC ---
+              subtitle.textContent = currentPhrase.substring(0, charIndex + 1);
+              charIndex++;
+
+              if (charIndex === currentPhrase.length) {
+                // Finished typing
+                isDeleting = true;
+                delay = pauseAfterTyping; // This is your "1 second" (or 1.5s) pause
+              }
+            }
+
+            // Call the function again after the calculated delay
+            setTimeout(typeDeleteLoop, delay);
+          }
+
+          // Start the loop
+          typeDeleteLoop();
+        }
+      });
+
+      // --- ⬆️ END OF NEW JAVASCRIPT CODE ⬆️ ---
     </script>
   </body>
 </html>
